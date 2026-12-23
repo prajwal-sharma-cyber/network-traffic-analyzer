@@ -1,6 +1,7 @@
 # Network Traffic Analyzer
 
-![tests](https://github.com/prajwal-sharma-cyber/network-traffic-analyzer/actions/workflows/tests.yml/badge.svg) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![tests](https://github.com/prajwal-sharma-cyber/network-traffic-analyzer/actions/workflows/tests.yml/badge.svg)
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 A Python tool that reads packet captures (`.pcap` files from Wireshark or tcpdump) and finds the things a network security analyst looks for first: **port scans, DNS tunnelling and credentials sent in clear text**. Built with [Scapy](https://scapy.net/).
 
@@ -11,6 +12,7 @@ A Python tool that reads packet captures (`.pcap` files from Wireshark or tcpdum
 | Port scan | one source sends SYN packets to 20+ ports on a host; replies show which ports are open | T1046 |
 | DNS tunnelling | long query names, high-entropy labels, many unique sub-domains under one domain | T1071.004 / T1048 |
 | Cleartext credentials | FTP `USER`/`PASS`, HTTP `Authorization: Basic`, Telnet sessions (passwords are masked in output) | T1040 |
+| Beaconing | same host contacting one destination at very regular intervals (low variation between gaps) | T1071 |
 | Summary | protocol counts, top talkers by bytes, most-queried DNS names | - |
 
 ## Quick start
@@ -41,6 +43,15 @@ sample.pcap: 338 packets  |  TCP 300  UDP 32  DNS 32  ICMP 6
   [High  ] PORT-SCAN        T1046      198.51.100.66 probed 120 ports on 10.0.20.15; open: [22, 80, 111]
 ```
 
+## Beaconing check
+
+`beaconing.py` works on a CSV connection log (`timestamp,src,dst,dst_port` - a firewall, proxy or Zeek export) and flags hosts contacting one destination at very regular intervals, a classic malware C2 pattern. Human traffic is bursty; a scripted 60-second beacon is not. Background and triage notes: [`docs/beaconing.md`](docs/beaconing.md).
+
+```bash
+python beaconing.py sample_connections.csv
+python -m pytest test_beaconing.py -q
+```
+
 ## Capturing your own traffic (on your own network only)
 
 ```bash
@@ -50,6 +61,7 @@ python src/traffic_analyzer.py my-capture.pcap
 ```
 
 On Windows, use Wireshark: Capture > Start, then File > Save As > `.pcap`.
+
 Public practice captures are available from the Wireshark sample captures wiki and malware-traffic-analysis.net.
 
 > Only capture traffic on networks you own or have written permission to monitor. Do not commit captures of real traffic to GitHub - they can contain passwords and personal data.
@@ -71,7 +83,7 @@ network-traffic-analyzer/
 
 ## Ideas to extend it
 
-- Detect beaconing (connections at regular intervals to one host)
+- ~~Detect beaconing (connections at regular intervals to one host)~~ - done, see `beaconing.py`
 - Flag self-signed or expired TLS certificates from handshakes
 - Add a live mode with `scapy.sniff()` for your own lab network
 - Export findings to the log-detection-engine project as JSON events
