@@ -5,6 +5,25 @@
 
 A Python tool that reads packet captures (`.pcap` files from Wireshark or tcpdump) and finds the things a network security analyst looks for first: **port scans, DNS tunnelling and credentials sent in clear text**. Built with [Scapy](https://scapy.net/).
 
+## How to access this project
+
+**Who it's for:** Network/security analysts and learners practising Wireshark-style investigation on synthetic captures.
+
+**You need:** Python 3.10+ and the packages in `requirements.txt` (Scapy).
+
+1. Open the repository on GitHub and read this README top to bottom — the sample output below shows what you should see.
+2. Clone it and run the included synthetic sample (no real data needed):
+
+```bash
+git clone https://github.com/prajwal-sharma-cyber/network-traffic-analyzer.git
+cd network-traffic-analyzer
+pip install -r requirements.txt
+python src/generate_pcap.py
+python src/traffic_analyzer.py
+```
+
+3. Compare your terminal output with **Sample output** below, then explore the linked `docs/` guides and run the tests (`python -m pytest -q` where tests are included).
+
 ## What it detects
 
 | Check | How | ATT&CK |
