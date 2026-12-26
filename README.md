@@ -87,3 +87,16 @@ network-traffic-analyzer/
 - Flag self-signed or expired TLS certificates from handshakes
 - Add a live mode with `scapy.sniff()` for your own lab network
 - Export findings to the log-detection-engine project as JSON events
+
+## Outbound volume check
+
+`exfil_volume.py` aggregates bytes sent per source/destination pair in a
+firewall/proxy/Zeek CSV export and flags unusually large outbound volumes
+(100 MiB+, HIGH at 500 MiB+) — a possible data-exfiltration pattern
+(ATT&CK T1048/T1041) that complements the beaconing check. Triage notes:
+[`docs/exfil-volume.md`](docs/exfil-volume.md).
+
+```bash
+python exfil_volume.py sample_outbound.csv
+python -m pytest test_exfil_volume.py
+```
