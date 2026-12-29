@@ -119,3 +119,15 @@ firewall/proxy/Zeek CSV export and flags unusually large outbound volumes
 python exfil_volume.py sample_outbound.csv
 python -m pytest test_exfil_volume.py
 ```
+
+## DNS tunnelling check
+
+`dns_tunnelling.py` flags registered domains whose DNS queries look like
+data tunnelling — very long/high-entropy subdomain labels and a high
+TXT/NULL share (ATT&CK T1071.004). Triage notes:
+[`docs/dns-tunnelling.md`](docs/dns-tunnelling.md).
+
+```bash
+python dns_tunnelling.py sample_dns.csv
+python -m pytest test_dns_tunnelling.py
+```
