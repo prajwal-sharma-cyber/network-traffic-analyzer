@@ -131,3 +131,16 @@ TXT/NULL share (ATT&CK T1071.004). Triage notes:
 python dns_tunnelling.py sample_dns.csv
 python -m pytest test_dns_tunnelling.py
 ```
+
+## Port-scan fan-out check
+
+`port_scan_fanout.py` flags one source fanning out to 10+ hosts or 20+
+ports in a flow CSV export (ATT&CK T1046), with average bytes/flow to
+separate tiny scan probes from real sessions. Guide:
+[`docs/port-scan-fanout.md`](docs/port-scan-fanout.md).
+
+```bash
+python port_scan_fanout.py sample_fanout.csv
+python -m pytest test_port_scan_fanout.py
+```
+Sample output: `MEDIUM 10.0.0.5 fan-out: 12 hosts, 1 ports, 12 host:port pairs, avg 60.0 bytes/flow (MITRE T1046)`
